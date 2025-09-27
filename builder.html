@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-900">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Form Builder - AI Resume Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e293b',    // Deep Navy
+            secondary: '#64748b',  // Soft Gray
+            accent: '#3b82f6',     // Professional Blue
+            success: '#10b981',    // Green
+            dark: '#0f172a',       // Darker Navy
+            light: '#f1f5f9',      // Light Gray
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-dark font-sans text-light">
+
+  <div class="container mx-auto px-4 py-12">
+    <header class="text-center mb-12">
+      <h1 class="font-serif text-4xl md:text-5xl text-white font-bold">Resume Builder</h1>
+      <p class="text-secondary mt-2 text-lg">Create your professional resume with our guided wizard.</p>
+      <a href="index.html" class="text-accent hover:underline mt-4 inline-block">&larr; Back to Home</a>
+    </header>
+
+    <!-- Main Content: Form + Preview -->
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Left Side: Form Wizard -->
+      <div class="bg-primary p-6 md:p-8 rounded-lg shadow-2xl">
+
+        <!-- Progress Bar -->
+        <div id="progress-bar" class="flex justify-between items-center mb-8">
+          <!-- Steps will be dynamically generated here -->
+        </div>
+
+        <!-- Form Sections -->
+        <form id="resume-form">
+          <!-- Step 1: Personal Info -->
+          <section id="personal-info" class="form-step">
+            <h2 class="font-serif text-2xl text-white mb-6">Personal Information</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-secondary mb-1">Full Name</label>
+                <input type="text" id="name" class="w-full bg-dark border border-secondary/50 rounded-md p-2 text-light focus:ring-accent focus:border-accent">
+              </div>
+              <div>
+                <label for="title" class="block text-sm font-medium text-secondary mb-1">Job Title</label>
+                <input type="text" id="title" class="w-full bg-dark border border-secondary/50 rounded-md p-2 text-light focus:ring-accent focus:border-accent">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-secondary mb-1">Email Address</label>
+                <input type="email" id="email" class="w-full bg-dark border border-secondary/50 rounded-md p-2 text-light focus:ring-accent focus:border-accent">
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-secondary mb-1">Phone Number</label>
+                <input type="tel" id="phone" class="w-full bg-dark border border-secondary/50 rounded-md p-2 text-light focus:ring-accent focus:border-accent">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="location" class="block text-sm font-medium text-secondary mb-1">Location</label>
+                <input type="text" id="location" class="w-full bg-dark border border-secondary/50 rounded-md p-2 text-light focus:ring-accent focus:border-accent">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="summary" class="block text-sm font-medium text-secondary mb-1">Professional Summary</label>
+                <textarea id="summary" rows="4" class="w-full bg-dark border border-secondary/50 rounded-md p-2 text-light focus:ring-accent focus:border-accent"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Work Experience -->
+          <section id="experience" class="form-step hidden">
+            <h2 class="font-serif text-2xl text-white mb-6">Work Experience</h2>
+            <div id="experience-list" class="space-y-6">
+              <!-- Experience entries will be dynamically added here -->
+            </div>
+            <button type="button" id="add-experience" class="mt-6 w-full bg-accent/20 text-accent font-semibold py-2 px-4 rounded-md hover:bg-accent/30 transition-colors">
+              + Add Another Experience
+            </button>
+          </section>
+
+          <!-- Step 3: Education -->
+          <section id="education" class="form-step hidden">
+            <h2 class="font-serif text-2xl text-white mb-6">Education</h2>
+            <div id="education-list" class="space-y-6">
+                <!-- Education entries will be dynamically added here -->
+            </div>
+            <button type="button" id="add-education" class="mt-6 w-full bg-accent/20 text-accent font-semibold py-2 px-4 rounded-md hover:bg-accent/30 transition-colors">
+                + Add Another Education
+            </button>
+          </section>
+
+          <!-- Step 4: Skills -->
+          <section id="skills" class="form-step hidden">
+            <h2 class="font-serif text-2xl text-white mb-6">Skills</h2>
+            <div id="skills-list" class="space-y-4">
+              <!-- Skill entries will be dynamically added here -->
+            </div>
+            <button type="button" id="add-skill" class="mt-6 w-full bg-accent/20 text-accent font-semibold py-2 px-4 rounded-md hover:bg-accent/30 transition-colors">
+                + Add a Skill
+            </button>
+          </section>
+
+          <!-- Step 5: Review -->
+          <section id="review" class="form-step hidden">
+             <h2 class="font-serif text-2xl text-white mb-6">Review & Export</h2>
+             <p class="text-secondary">Review your resume on the right. When you're ready, you can export it.</p>
+             <!-- Export options will go here -->
+          </section>
+        </form>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between mt-8">
+          <button id="prev-btn" class="bg-secondary text-white font-bold py-2 px-6 rounded-md hover:bg-secondary/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            Previous
+          </button>
+          <button id="next-btn" class="bg-accent text-white font-bold py-2 px-6 rounded-md hover:bg-accent/80 transition-colors">
+            Next
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side: Live Preview -->
+      <div class="bg-primary p-6 rounded-lg shadow-2xl hidden md:block">
+        <h2 class="font-serif text-2xl text-white mb-6">Live Preview</h2>
+        <div id="resume-preview" class="bg-white text-gray-800 p-8 rounded-md aspect-[1/1.414] overflow-auto">
+          <!-- The resume preview will be rendered here -->
+          <p class="text-center text-gray-500">Your resume will appear here as you type.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/builder.js"></script>
+  <script src="assets/js/preview.js"></script>
+</body>
+</html>
